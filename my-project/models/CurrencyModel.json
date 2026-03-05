@@ -1,0 +1,121 @@
+{
+    "name": "CurrencyModel",
+    "models": [
+        {
+            "name": "CurrencyModel",
+            "generator": "random(edge_coverage(100))",
+            "startElementId": "v0",
+            "actions": ["attempt=0; amount='blank'; answer='blank';"],
+            "vertices": [
+                {
+                    "id": "v0",
+                    "name": "v_entry_page"
+                },
+                {
+                    "id": "v1",
+                    "name": "v_result_page"
+                }
+            ],
+            "edges": [
+                {
+                    "id": "e0",
+                    "name": "e_enter_valid_amount",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "weight": 0.3,
+                    "actions": ["amount='valid';"]
+                },
+                {
+                    "id": "e1",
+                    "name": "e_enter_invalid_amount",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "actions": ["amount='invalid';"]
+
+                },
+                {
+                    "id": "e2",
+                    "name": "e_enter_blank_amount",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "actions": ["amount='blank';"]
+
+                },
+                {
+                    "id": "e3",
+                    "name": "e_enter_correct_answer",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "weight": 0.3,
+                    "actions": ["answer='correct';"]
+                },
+                {
+                    "id": "e4",
+                    "name": "e_enter_incorrect_answer",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "actions": ["answer='incorrect';"]  
+                },
+                {
+                    "id": "e5",
+                    "name": "e_enter_blank_answer",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "actions": ["answer='blank';"]  
+                },
+                {
+                    "id": "e6",
+                    "name": "e_submit_okay",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v1",
+                    "weight": 0.3,
+                    "guard": "amount=='valid' && answer=='correct'"
+                },
+                {
+                    "id": "e7",
+                    "name": "e_submit_blank_amount",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "guard": "amount=='blank'"
+                },
+                {
+                    "id": "e8",
+                    "name": "e_submit_invalid_amount",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "guard": "amount=='invalid'"
+                },
+                {
+                    "id": "e9",
+                    "name": "e_submit_blank_answer",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "guard": "answer=='blank'"
+                },
+                {
+                    "id": "e10",
+                    "name": "e_submit_incorrect_answer",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "guard": "attempt<3 && answer=='incorrect'",
+                    "actions": ["attempt=attempt+1;"]
+                },
+                {
+                    "id": "e11",
+                    "name": "e_submit_incorrect_answer_too_many_attempts",
+                    "sourceVertexId": "v0",
+                    "targetVertexId": "v0",
+                    "guard": "attempt>=3",
+                    "actions": ["attempt=0;"]
+                },
+                {
+                    "id": "e12",
+                    "name": "e_back",
+                    "sourceVertexId": "v1",
+                    "targetVertexId": "v0",
+                    "actions": ["attempt=0; amount='blank'; answer='blank';"]
+                }
+            ]
+        }
+    ]
+}
